@@ -74,7 +74,7 @@ Write in concise, natural English for the interface and supporting explanations.
 
 Prefer:
 
-- “See the Spanish translation”
+- “Use the English translation when you need it”
 - “Keep watching”
 - “Spanish, in context”
 - “Choose what helps you follow the video”
@@ -88,7 +88,7 @@ Avoid:
 - “Unlock the magic of language”
 - unnecessary slang, exclamation marks, or marketing hype
 
-When a translation can vary by region, register, or context, say so briefly and honestly. Do not present one possible translation as the only correct Spanish expression.
+When a translation can vary by register or context, say so briefly and honestly. Do not present one possible English rendering as the only correct interpretation of the Spanish.
 
 ## Visual identity
 
@@ -134,21 +134,21 @@ Red is an accent, not a large background color. Use it for primary actions, impo
 
 ## Product context: Chrome extension
 
-The extension brings the PinSpanish learning approach to YouTube. Its narrow initial purpose is to help English-speaking learners understand Spanish by showing **Spanish translations of English YouTube subtitles**.
+The extension brings the PinSpanish learning approach to YouTube. Its narrow initial purpose is to help English-speaking learners understand Spanish videos by showing **English translations of Spanish YouTube transcripts**.
 
 The translation direction must remain unambiguous:
 
-- **Source subtitles:** English
-- **Translation shown by the extension:** Spanish
+- **Source transcript:** Spanish, authored when available and automatic when necessary
+- **Translation shown by the extension:** English
 - **Primary learner:** an English speaker learning Spanish
 
-This is not an extension for translating Spanish subtitles into English. Labels, onboarding, store copy, and settings should always make the direction clear.
+This is not an extension for translating English subtitles into Spanish. Labels, onboarding, store copy, and settings should always make the direction clear.
 
 ### Product promise
 
 A useful working promise is:
 
-> Watch YouTube in English and learn how the same ideas are expressed in Spanish, without leaving the video.
+> Watch YouTube in Spanish and use English support when you need it, without leaving the video.
 
 This wording is guidance, not a final slogan.
 
@@ -157,33 +157,35 @@ This wording is guidance, not a final slogan.
 The extension should:
 
 - stay visually secondary to the video;
-- make the English-to-Spanish relationship easy to scan;
+- replace YouTube's native caption presentation while enabled, then restore it cleanly when disabled;
+- make the Spanish-to-English relationship easy to scan;
 - preserve the learner's place and attention;
-- use natural Spanish translations that reflect the full subtitle context;
+- let the learner click a Spanish word or expression to see its English meaning in place;
+- use natural English translations that reflect the full Spanish context;
 - allow the learner to enable, disable, or adjust translations easily;
 - explain unavailable subtitles or translation errors in plain language;
 - work well with keyboard navigation and common video controls;
 - store as little user data as possible and explain storage behavior clearly.
 
-When both subtitle lines are visible, the source and translation need consistent visual roles. Do not rely on color alone to distinguish English from Spanish. A sensible default is the original English first and the Spanish translation second, but readability and compatibility with YouTube's caption layout should guide the final implementation.
+When both subtitle lines are visible, the source and translation need consistent visual roles. Do not rely on color alone to distinguish Spanish from English. The original Spanish should appear first and remain visually primary; the English translation should appear second as optional support.
 
 ### Initial scope
 
-The first version is focused on one job: translating available English YouTube subtitles into Spanish.
+The first version is focused on one job: translating available Spanish YouTube transcripts into English. It should prefer authored Spanish captions and use YouTube's automatic Spanish transcript when authored captions are unavailable.
 
 Potentially useful supporting controls include:
 
 - translation on/off;
-- original English subtitles on/off, when technically feasible;
+- English translation on/off;
 - subtitle size and contrast;
-- a clear status for missing English captions;
+- a clear status for a missing Spanish transcript;
 - a link to PinSpanish for further learning.
 
 ### Non-goals for the initial version
 
 Unless the product scope changes explicitly, do not assume support for:
 
-- Spanish-to-English translation;
+- English-to-Spanish translation;
 - translation between arbitrary language pairs;
 - video dubbing or voice replacement;
 - a complete Spanish course inside the extension;
@@ -193,17 +195,17 @@ Unless the product scope changes explicitly, do not assume support for:
 
 ## Translation quality
 
-Translations should express the meaning of the English subtitle in natural Spanish. They should not read like mechanical, word-for-word substitutions.
+Translations should express the meaning of the Spanish source line in natural English. They should not read like mechanical, word-for-word substitutions, and they must never replace or obscure the original Spanish.
 
 Priorities, in order:
 
 1. Preserve meaning and intent.
-2. Produce natural, grammatically sound Spanish.
+2. Produce natural, grammatically sound English.
 3. Fit the timing and limited space of subtitles.
 4. Preserve tone and register when context makes them clear.
-5. Avoid unnecessary regionalisms when a widely understood option is available.
+5. Keep the English concise enough to support rather than dominate the Spanish.
 
-Latin American Spanish can be the practical neutral default, but “neutral Spanish” should not be treated as perfectly universal. If future features explain variations, they should do so without implying that one region's Spanish is more correct than another's.
+The Spanish source may reflect any region or register. The English translation should preserve that meaning without implying that one Spanish variety is more correct than another.
 
 Names, technical terms, jokes, idioms, and incomplete caption fragments require context-sensitive handling. If the system is uncertain, a faithful and readable translation is better than an elaborate guess.
 
@@ -211,13 +213,12 @@ Names, technical terms, jokes, idioms, and incomplete caption fragments require 
 
 Examples of brand-aligned interface copy:
 
-- **Ready:** “Spanish translation is on.”
-- **No English captions:** “This video does not have English captions to translate.”
-- **Captions disabled:** “Turn on English captions to see the Spanish translation.”
-- **Loading:** “Preparing the Spanish translation…”
+- **Ready:** “English translation is on.”
+- **No Spanish transcript:** “YouTube does not have a Spanish transcript for this video.”
+- **Loading transcript:** “Preparing this video’s Spanish transcript…”
+- **Loading translation:** “Preparing the English translation…”
 - **Temporary error:** “The translation is not available right now. Try again in a moment.”
-- **Setting:** “Show original English”
-- **Setting:** “Show Spanish translation”
+- **Setting:** “Show English translation”
 - **Action:** “Open PinSpanish”
 
 Do not blame the learner for missing captions, unsupported videos, or technical failures.
@@ -244,7 +245,7 @@ The extension should feel recognizably connected to PinSpanish, but it should no
 
 Before shipping copy or design, check that it:
 
-- clearly describes English-to-Spanish subtitle translation;
+- clearly describes Spanish-to-English transcript translation;
 - helps the learner continue watching;
 - feels calm and useful rather than promotional;
 - treats Spanish variation honestly;
@@ -255,4 +256,4 @@ Before shipping copy or design, check that it:
 
 ## Short reusable description
 
-PinSpanish is a practical Spanish-learning project for English speakers. It helps learners understand natural Spanish in context through clear explanations, graded readings, useful vocabulary, and focused interactive tools. Its voice is warm, calm, and encouraging; its products favor clarity, privacy, and steady progress over gamification or hype. The PinSpanish Chrome extension applies the same approach to YouTube by translating available English subtitles into natural Spanish without pulling the learner away from the video.
+PinSpanish is a practical Spanish-learning project for English speakers. It helps learners understand natural Spanish in context through clear explanations, graded readings, useful vocabulary, and focused interactive tools. Its voice is warm, calm, and encouraging; its products favor clarity, privacy, and steady progress over gamification or hype. The PinSpanish Chrome extension applies the same approach to YouTube by keeping the Spanish transcript primary and adding a natural English translation without pulling the learner away from the video.
