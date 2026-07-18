@@ -1,0 +1,119 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f7f8fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 340px;
+  min-height: 300px;
+}
+
+button {
+  font: inherit;
+}
+
+.popup {
+  display: grid;
+  gap: 22px;
+  min-height: 300px;
+  padding: 28px;
+  background:
+    radial-gradient(circle at 100% 0%, #e8e2ff 0, transparent 42%),
+    #f7f8fc;
+}
+
+.brand {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 14px;
+  color: white;
+  background: #6646db;
+  box-shadow: 0 10px 24px rgb(102 70 219 / 24%);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #6646db;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+
+.description {
+  margin: 8px 0 0;
+  color: #687086;
+  line-height: 1.5;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dfe2ec;
+  border-radius: 14px;
+  color: #687086;
+  background: white;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.toggle:focus-visible {
+  outline: 3px solid rgb(102 70 219 / 28%);
+  outline-offset: 2px;
+}
+
+.toggle--enabled {
+  color: #4e35b0;
+  border-color: #d8cffb;
+}
+
+.toggle__track {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: #c9ceda;
+  transition: background 160ms ease;
+}
+
+.toggle__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 18%);
+  transition: transform 160ms ease;
+}
+
+.toggle--enabled .toggle__track {
+  background: #6646db;
+}
+
+.toggle--enabled .toggle__thumb {
+  transform: translateX(18px);
+}
