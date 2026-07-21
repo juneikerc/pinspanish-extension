@@ -3,11 +3,11 @@ import { defineManifest } from "@crxjs/vite-plugin";
 export default defineManifest({
   manifest_version: 3,
   minimum_chrome_version: "138",
-  name: "PinSpanish",
+  name: "Learn Spanish with YouTube Subtitles: PinSpanish Extension",
   short_name: "PinSpanish",
   description:
-    "Understand Spanish subtitles on YouTube with on-demand English support and save useful words and phrases locally.",
-  version: "1.0.0",
+    "Learn Spanish on YouTube with interactive subtitles. Translate words or full lines on demand and save vocabulary locally.",
+  version: "1.0.1",
   action: {
     default_popup: "popup.html",
     default_title: "Open PinSpanish",

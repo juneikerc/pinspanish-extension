@@ -8,6 +8,16 @@ The learning experience is designed around **Spanish first, English when needed*
 
 > **Project status:** PinSpanish 1.0 is available for desktop Chrome. It currently supports Spanish subtitles with English translation.
 
+## Screenshots
+
+### Translate and save individual Spanish words
+
+![PinSpanish interactive YouTube subtitles showing a saved Spanish word and its English meaning](screenshots/pinspanish-word-translation.png)
+
+### Reveal an English translation for the complete subtitle line
+
+![PinSpanish YouTube subtitle overlay showing Spanish original text with an on-demand English line translation](screenshots/pinspanish-line-translation.png)
+
 ## Why PinSpanish?
 
 Watching native content is one of the best ways to encounter Spanish in context, but conventional subtitles often create two extremes: understand everything without help, or read a complete translation and stop paying attention to the Spanish.
