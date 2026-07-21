@@ -51,9 +51,9 @@ export function VocabularyApp() {
       });
       if (!response.ok) throw new Error(response.error);
       setEntries((current) => current.filter((entry) => entry.id !== id));
-      setFeedback("Removed from saved Spanish.");
+      setFeedback("Removed from Saved Spanish.");
     } catch {
-      setFeedback("That phrase could not be removed right now.");
+      setFeedback("That item could not be removed right now.");
     }
   };
 
@@ -65,7 +65,7 @@ export function VocabularyApp() {
       if (!response.ok) throw new Error(response.error);
       setEntries([]);
       setConfirmClear(false);
-      setFeedback("All saved Spanish was removed.");
+      setFeedback("All items were removed from Saved Spanish.");
     } catch {
       setFeedback("Saved Spanish could not be cleared right now.");
     }
@@ -84,19 +84,20 @@ export function VocabularyApp() {
       <main>
         <section className="page-intro" aria-labelledby="page-title">
           <div>
-            <p className="eyebrow">Your local phrasebook</p>
+            <p className="eyebrow">Your local vocabulary</p>
             <h1 id="page-title">Saved Spanish</h1>
             <p>
-              Revisit the words and expressions you noticed while watching.
-              Every item keeps the full subtitle, because context matters.
+              Revisit the words and phrases you noticed while watching. Each
+              item keeps its original subtitle and any English support you chose
+              to view.
             </p>
           </div>
           <div
             className="entry-count"
-            aria-label={`${entries.length} saved phrases`}
+            aria-label={`${entries.length} saved ${entries.length === 1 ? "item" : "items"}`}
           >
             <strong>{entries.length}</strong>
-            <span>{entries.length === 1 ? "phrase" : "phrases"}</span>
+            <span>{entries.length === 1 ? "item" : "items"}</span>
           </div>
         </section>
 
@@ -133,7 +134,9 @@ export function VocabularyApp() {
               Ñ
             </span>
             <h2>Your saved Spanish will appear here.</h2>
-            <p>Save a word from a translated subtitle to revisit it later.</p>
+            <p>
+              Save a word or phrase from a Spanish subtitle to revisit it later.
+            </p>
             <a href="https://www.youtube.com" rel="noreferrer" target="_blank">
               Open YouTube
             </a>
@@ -141,7 +144,7 @@ export function VocabularyApp() {
         )}
 
         {pageState === "ready" && entries.length > 0 && (
-          <section className="vocabulary-section" aria-label="Saved phrases">
+          <section className="vocabulary-section" aria-label="Saved items">
             <div className="list-heading">
               <div>
                 <h2>Most recently saved</h2>
@@ -161,7 +164,7 @@ export function VocabularyApp() {
                   role="group"
                   aria-label="Confirm clear all"
                 >
-                  <span>Remove every phrase?</span>
+                  <span>Remove every saved item?</span>
                   <button type="button" onClick={() => void clearAll()}>
                     Yes, clear all
                   </button>
@@ -196,15 +199,19 @@ export function VocabularyApp() {
                     </button>
                   </header>
 
-                  <div className="context-pair">
-                    <div>
-                      <span>Spanish original</span>
+                  <div
+                    className={`context-pair${entry.englishSubtitle ? "" : " context-pair--single"}`}
+                  >
+                    <div className="context-original">
+                      <span>Spanish · original</span>
                       <p lang="es">{entry.spanishSubtitle}</p>
                     </div>
-                    <div>
-                      <span>English translation</span>
-                      <p lang="en">{entry.englishSubtitle}</p>
-                    </div>
+                    {entry.englishSubtitle && (
+                      <div className="context-support">
+                        <span>English · support</span>
+                        <p lang="en">{entry.englishSubtitle}</p>
+                      </div>
+                    )}
                   </div>
 
                   <footer>

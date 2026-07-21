@@ -30,7 +30,7 @@ describe("OverlayApp", () => {
     expect(screen.queryByText("English · support")).not.toBeInTheDocument();
     expect(baseProps.onTranslateSelection).not.toHaveBeenCalled();
     expect(
-      screen.getByLabelText(`Spanish caption: ${baseProps.subtitle?.spanish}`),
+      screen.getByLabelText(`Spanish subtitle: ${baseProps.subtitle?.spanish}`),
     ).toHaveAttribute("lang", "es");
   });
 
@@ -71,7 +71,7 @@ describe("OverlayApp", () => {
 
     expect(
       screen.getByRole("region", {
-        name: "PinSpanish subtitle translation",
+        name: "PinSpanish subtitle support",
       }),
     ).toHaveStyle({ transform: "translate3d(80px, 45px, 0)" });
   });
@@ -149,7 +149,7 @@ describe("OverlayApp", () => {
     await user.click(screen.getByRole("button", { name: "Select Seguimos" }));
     await user.click(screen.getByRole("button", { name: "Save word" }));
     expect(
-      await screen.findByText("This word is already in your list."),
+      await screen.findByText("This word is already saved."),
     ).toBeVisible();
   });
 

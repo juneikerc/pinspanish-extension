@@ -342,7 +342,7 @@ h1 {
 }
 
 .phrase-meaning::before {
-  content: "English · ";
+  content: "English · meaning · ";
   color: #8a5660;
   font-size: 9px;
   font-weight: 800;
@@ -356,6 +356,10 @@ h1 {
   margin-left: 5px;
   border-top: 1px solid #dce4ea;
   border-bottom: 1px solid #dce4ea;
+}
+
+.context-pair--single {
+  grid-template-columns: 1fr;
 }
 
 .context-pair > div {
@@ -383,7 +387,7 @@ h1 {
   line-height: 1.5;
 }
 
-.context-pair > div:last-child p {
+.context-support p {
   color: #0d1b33;
   font-weight: 600;
 }

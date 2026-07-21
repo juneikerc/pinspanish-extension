@@ -12,16 +12,17 @@ import { DEFAULT_SETTINGS } from "../types";
 type PopupConnection = "loading" | "not_youtube" | "connected" | "missing";
 
 const STATUS_TEXT: Record<OverlayState["status"], string> = {
-  off: "English translation is off.",
-  checking: "Checking English translation…",
-  needs_activation: "Click Start translation over the video to begin.",
-  downloading: "Preparing the English translation…",
-  ready: "English translation is on.",
-  translating: "Translating the current Spanish line…",
-  transcript_loading: "Preparing this video’s Spanish transcript…",
+  off: "PinSpanish is off.",
+  checking: "Checking English support…",
+  needs_activation:
+    "Click Start translation on the video to enable English support.",
+  downloading: "Preparing English support…",
+  ready: "PinSpanish is ready. Click a word or Translate line.",
+  translating: "Translating your selection…",
+  transcript_loading: "Preparing this video’s Spanish subtitles…",
   no_spanish_transcript:
-    "YouTube does not have a Spanish transcript for this video.",
-  transcript_error: "The Spanish transcript is not available right now.",
+    "YouTube does not provide Spanish subtitles for this video.",
+  transcript_error: "The Spanish subtitles are not available right now.",
   unsupported: "Translation is not supported in this version of Chrome.",
   unavailable: "The translation is not available on this device right now.",
   error: "The translation is not available right now. Try again in a moment.",
@@ -112,17 +113,17 @@ export function PopupApp() {
   const statusText =
     connection === "not_youtube"
       ? settings.enabled
-        ? "PinSpanish is on. Open a Spanish YouTube video to use it."
-        : "Open a Spanish YouTube video to begin."
+        ? "PinSpanish is on. Open a YouTube video with Spanish subtitles."
+        : "Open a YouTube video with Spanish subtitles to begin."
       : connection === "missing"
         ? settings.enabled
-          ? "PinSpanish is on. Open or reload a Spanish YouTube video."
-          : "Open or reload a Spanish YouTube video so PinSpanish can connect."
+          ? "PinSpanish is on. Open or reload a YouTube video with Spanish subtitles."
+          : "Open or reload a YouTube video with Spanish subtitles so PinSpanish can connect."
         : overlayState
           ? (overlayState.detail ?? STATUS_TEXT[overlayState.status])
           : settings.enabled
-            ? "Preparing the English translation…"
-            : "English translation is off.";
+            ? "Preparing English support…"
+            : "PinSpanish is off.";
 
   return (
     <main className="popup">
@@ -130,18 +131,18 @@ export function PopupApp() {
         <BrandMark size={38} />
         <div>
           <Wordmark />
-          <p>Spanish YouTube → English support</p>
+          <p>Spanish subtitles · English support</p>
         </div>
       </header>
 
       <section className="watch-control" aria-labelledby="translation-heading">
         <div className="watch-control__copy">
           <p className="eyebrow">While you watch</p>
-          <h1 id="translation-heading">English translation</h1>
+          <h1 id="translation-heading">English support</h1>
         </div>
         <button
           aria-checked={settings.enabled}
-          aria-label="English translation"
+          aria-label="English support"
           className={settings.enabled ? "switch switch--on" : "switch"}
           disabled={busy}
           role="switch"
@@ -178,8 +179,8 @@ export function PopupApp() {
         </div>
         <label className="check-row">
           <span>
-            <strong>Show English translation</strong>
-            <small>Hide it when you want more challenge.</small>
+            <strong>Show line translations</strong>
+            <small>Word meanings remain available.</small>
           </span>
           <input
             checked={settings.showEnglish}
@@ -222,17 +223,15 @@ export function PopupApp() {
         <span>
           <strong>Saved Spanish</strong>
           <small>
-            {savedCount === 1 ? "1 phrase" : `${savedCount} phrases`} in this
-            browser
+            {savedCount === 1 ? "1 saved item" : `${savedCount} saved items`} in
+            this browser
           </small>
         </span>
         <span aria-hidden="true">Open →</span>
       </a>
 
       <footer>
-        <span>
-          Spanish transcripts translate through Chrome on this device.
-        </span>
+        <span>Spanish text is translated by Chrome on this device.</span>
         <a href="https://pinspanish.org" rel="noreferrer" target="_blank">
           PinSpanish.org
         </a>

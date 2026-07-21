@@ -295,8 +295,8 @@ class PinSpanishContentController {
           enabled: true,
           status: "transcript_error",
           detail: this.transcriptAutomatic
-            ? "YouTube exposed Spanish (auto-generated), but its cues could not be read. Reload the video and try again."
-            : "YouTube exposed Spanish captions, but their cues could not be read. Reload the video and try again.",
+            ? "YouTube provides Spanish auto-generated subtitles, but PinSpanish could not read them. Reload the video and try again."
+            : "YouTube provides Spanish subtitles, but PinSpanish could not read them. Reload the video and try again.",
         });
       } else if (this.transcriptStatus === "ready") {
         this.setState({ enabled: true, status: "ready" });
@@ -330,7 +330,7 @@ class PinSpanishContentController {
     const result = await this.queue.request(spanish, this.currentSession);
     if (result.kind === "translated") return result.text;
     if (result.kind === "error") throw new Error(result.error);
-    throw new Error("The selected phrase changed before it was translated.");
+    throw new Error("The selection changed before it was translated.");
   };
 
   private async loadSavedWords(): Promise<void> {
@@ -450,7 +450,7 @@ class PinSpanishContentController {
             !("status" in response.data)
           ) {
             throw new Error(
-              response.ok ? "Could not save the phrase." : response.error,
+              response.ok ? "Could not save this item." : response.error,
             );
           }
           this.rememberSavedWord(response.data.entry);

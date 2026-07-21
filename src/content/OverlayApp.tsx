@@ -40,14 +40,14 @@ export interface OverlayAppProps {
 }
 
 const STATUS_COPY: Partial<Record<OverlayState["status"], string>> = {
-  checking: "Checking English translation…",
-  needs_activation: "Start English translation to prepare it for this video.",
-  downloading: "Downloading the Spanish–English language package…",
-  ready: "Waiting for the next Spanish line…",
-  transcript_loading: "Preparing this video’s Spanish transcript…",
+  checking: "Checking English support…",
+  needs_activation: "Start translation to enable English support.",
+  downloading: "Downloading Spanish–English language support…",
+  ready: "Waiting for Spanish subtitles…",
+  transcript_loading: "Preparing this video’s Spanish subtitles…",
   no_spanish_transcript:
-    "YouTube does not have a Spanish transcript for this video.",
-  transcript_error: "The Spanish transcript is not available right now.",
+    "YouTube does not provide Spanish subtitles for this video.",
+  transcript_error: "The Spanish subtitles are not available right now.",
   unsupported: "Translation is not supported in this version of Chrome.",
   unavailable: "The translation is not available on this device right now.",
   error: "The translation is not available right now. Try again in a moment.",
@@ -128,7 +128,7 @@ export function OverlayApp({
 
   return (
     <section
-      aria-label="PinSpanish subtitle translation"
+      aria-label="PinSpanish subtitle support"
       className={`overlay overlay--${settings.subtitleSize}`}
       ref={overlayRef}
       style={{ transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }}
@@ -180,7 +180,7 @@ function Progress({ value }: { value: number }) {
   return (
     <div className="progress-wrap">
       <div
-        aria-label={`Language package download: ${percent}%`}
+        aria-label={`Language support download: ${percent}%`}
         aria-valuemax={100}
         aria-valuemin={0}
         aria-valuenow={percent}
@@ -296,7 +296,7 @@ function SubtitleCard({
       tokenKey,
     );
     if (!extend && tokenIsSaved) {
-      setMeaning(savedWords[tokenKey] || "No saved English meaning.");
+      setMeaning(savedWords[tokenKey] || "No English meaning was saved.");
       setMeaningState("ready");
     } else {
       setMeaning("");
@@ -368,7 +368,7 @@ function SubtitleCard({
       </div>
       <div className="subtitle-line subtitle-line--spanish">
         <span className="language-label">Spanish · original</span>
-        <p aria-label={`Spanish caption: ${subtitle.spanish}`} lang="es">
+        <p aria-label={`Spanish subtitle: ${subtitle.spanish}`} lang="es">
           {tokens.map((token, index) => {
             if (!isWordToken(token)) {
               return <span key={`${index}-${token}`}>{token}</span>;
@@ -407,14 +407,14 @@ function SubtitleCard({
       {settings.showEnglish && lineState === "ready" && lineTranslation && (
         <div className="subtitle-line subtitle-line--english">
           <span className="language-label">English · support</span>
-          <p aria-label={`English translation: ${lineTranslation}`} lang="en">
+          <p aria-label={`English support: ${lineTranslation}`} lang="en">
             {lineTranslation}
           </p>
         </div>
       )}
       {settings.showEnglish && lineState === "error" && (
         <p aria-live="polite" className="line-feedback">
-          The line could not be translated right now.
+          This line couldn’t be translated. Try again.
         </p>
       )}
 
@@ -434,7 +434,7 @@ function SubtitleCard({
               {meaningState === "loading" && "Translating…"}
               {meaningState === "ready" && meaning}
               {meaningState === "error" &&
-                "Start translation to see its English meaning."}
+                "This meaning couldn’t be translated. Try again."}
             </span>
           </div>
           <button
@@ -456,7 +456,7 @@ function SubtitleCard({
                     : "Save phrase"}
           </button>
           <button
-            aria-label="Close save prompt"
+            aria-label="Close translation"
             className="close-button"
             type="button"
             onClick={() => {
@@ -469,7 +469,7 @@ function SubtitleCard({
           </button>
           <p aria-live="polite" className="save-feedback">
             {saveState === "duplicate" &&
-              `This ${isSingleWord ? "word" : "phrase"} is already in your list.`}
+              `This ${isSingleWord ? "word" : "phrase"} is already saved.`}
             {saveState === "saved" && "Saved in this browser."}
             {saveState === "error" &&
               `This ${isSingleWord ? "word" : "phrase"} could not be saved right now.`}

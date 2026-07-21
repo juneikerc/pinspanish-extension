@@ -70,7 +70,7 @@ describe("PopupApp", () => {
       });
     render(<PopupApp />);
     const toggle = await screen.findByRole("switch", {
-      name: "English translation",
+      name: "English support",
     });
     await user.click(toggle);
     await waitFor(() => {
@@ -90,7 +90,7 @@ describe("PopupApp", () => {
     });
     expect(
       await screen.findByText(
-        "Click Start translation over the video to begin.",
+        "Click Start translation on the video to enable English support.",
       ),
     ).toBeVisible();
   });
@@ -113,27 +113,29 @@ describe("PopupApp", () => {
     sendContentMock.mockRejectedValue(new Error("No content script"));
     render(<PopupApp />);
     expect(
-      await screen.findByText("Open a Spanish YouTube video to begin."),
+      await screen.findByText(
+        "Open a YouTube video with Spanish subtitles to begin.",
+      ),
     ).toBeVisible();
     expect(
-      screen.getByRole("switch", { name: "English translation" }),
+      screen.getByRole("switch", { name: "English support" }),
     ).toBeEnabled();
   });
 
   it("connects when Chrome hides the active tab URL", async () => {
     query.mockResolvedValue([{ id: 12 }]);
     render(<PopupApp />);
+    expect(await screen.findByText("PinSpanish is off.")).toBeVisible();
     expect(
-      await screen.findByText("English translation is off."),
-    ).toBeVisible();
-    expect(
-      screen.getByRole("switch", { name: "English translation" }),
+      screen.getByRole("switch", { name: "English support" }),
     ).toBeEnabled();
   });
 
   it("renders the saved count and local vocabulary link", async () => {
     render(<PopupApp />);
-    expect(await screen.findByText("3 phrases in this browser")).toBeVisible();
+    expect(
+      await screen.findByText("3 saved items in this browser"),
+    ).toBeVisible();
     expect(screen.getByRole("link", { name: /Saved Spanish/ })).toHaveAttribute(
       "href",
       "chrome-extension://test/vocabulary.html",

@@ -37,9 +37,19 @@ describe("VocabularyApp", () => {
     ).toBeVisible();
     expect(
       screen.getByText(
-        "Save a word from a translated subtitle to revisit it later.",
+        "Save a word or phrase from a Spanish subtitle to revisit it later.",
       ),
     ).toBeVisible();
+  });
+
+  it("does not show an empty English-support context", async () => {
+    sendMessageMock.mockResolvedValue({
+      ok: true,
+      data: [{ ...entry, englishSubtitle: "" }],
+    });
+    render(<VocabularyApp />);
+    expect(await screen.findByText("Spanish · original")).toBeVisible();
+    expect(screen.queryByText("English · support")).not.toBeInTheDocument();
   });
 
   it("renders bilingual context and a timestamped source link", async () => {
@@ -82,11 +92,11 @@ describe("VocabularyApp", () => {
       .mockResolvedValueOnce({ ok: true, data: undefined });
     render(<VocabularyApp />);
     await user.click(await screen.findByRole("button", { name: "Clear all" }));
-    expect(screen.getByText("Remove every phrase?")).toBeVisible();
+    expect(screen.getByText("Remove every saved item?")).toBeVisible();
     expect(sendMessageMock).toHaveBeenCalledTimes(1);
     await user.click(screen.getByRole("button", { name: "Yes, clear all" }));
     expect(
-      await screen.findByText("All saved Spanish was removed."),
+      await screen.findByText("All items were removed from Saved Spanish."),
     ).toBeVisible();
     expect(sendMessageMock).toHaveBeenLastCalledWith({
       type: "vocabulary:clear",
