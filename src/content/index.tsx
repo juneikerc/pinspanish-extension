@@ -1,9 +1,18 @@
 import { createRoot, type Root } from "react-dom/client";
 
 import overlayStyles from "./overlay.css?inline";
-import { OverlayApp, type OverlayAppProps } from "./OverlayApp";
+import {
+  OverlayApp,
+  type OverlayAppProps,
+  type SavedWords,
+} from "./OverlayApp";
 import { NativeCaptionController } from "./native-caption-controller";
 import { errorMessage, sendBackgroundMessage } from "../messaging/runtime";
+import {
+  isWordToken,
+  normalizeForComparison,
+  tokenizeSpanish,
+} from "../lib/text";
 import { getSettings } from "../settings/settings-store";
 import { ChromeTranslator } from "../translation/chrome-translator";
 import { TranslationQueue } from "../translation/translation-queue";
@@ -13,6 +22,7 @@ import type {
   ContentRequest,
   OverlayState,
   UserSettings,
+  VocabularyEntry,
 } from "../types";
 import {
   getVideoId,
@@ -32,6 +42,7 @@ class PinSpanishContentController {
   private state: OverlayState = { enabled: false, status: "off" };
   private currentSession = "initial";
   private subtitle: OverlayAppProps["subtitle"] = null;
+  private savedWords: SavedWords = {};
   private host: HTMLElement | null = null;
   private root: Root | null = null;
   private mountTimer: number | null = null;
@@ -54,7 +65,11 @@ class PinSpanishContentController {
   }
 
   async start(): Promise<void> {
-    this.settings = await getSettings();
+    const [settings] = await Promise.all([
+      getSettings(),
+      this.loadSavedWords(),
+    ]);
+    this.settings = settings;
     this.state = {
       enabled: this.settings.enabled,
       status: this.settings.enabled ? "checking" : "off",
@@ -110,6 +125,9 @@ class PinSpanishContentController {
     areaName: string,
   ): void => {
     if (areaName !== "local") return;
+    if (changes.vocabularyRevision) {
+      void this.loadSavedWords().then(() => this.render());
+    }
     if (changes.enabled || changes.showEnglish || changes.subtitleSize) {
       void getSettings().then((settings) => this.applySettings(settings));
     }
@@ -302,28 +320,6 @@ class PinSpanishContentController {
       timestamp: cue.startTime,
     };
     this.render();
-    if (this.translatorReady) void this.translateCue(cue);
-  }
-
-  private async translateCue(cue: CaptionCue): Promise<void> {
-    if (!this.settings.enabled || !this.translatorReady) return;
-    const session = this.currentSession;
-    this.setState({ enabled: true, status: "translating" });
-    const result = await this.queue.request(cue.text, session);
-    if (result.kind === "stale") return;
-    if (result.kind === "error") {
-      this.setState({ enabled: true, status: "error", detail: result.error });
-      return;
-    }
-    if (this.currentCue?.id !== cue.id) return;
-    const info = this.adapter.getInfo();
-    this.subtitle = {
-      english: result.text,
-      spanish: cue.text,
-      videoId: cue.videoId,
-      videoTitle: info.title || document.title.replace(/\s+- YouTube$/u, ""),
-      timestamp: cue.startTime,
-    };
     this.setState({ enabled: true, status: "ready" });
   }
 
@@ -336,6 +332,35 @@ class PinSpanishContentController {
     if (result.kind === "error") throw new Error(result.error);
     throw new Error("The selected phrase changed before it was translated.");
   };
+
+  private async loadSavedWords(): Promise<void> {
+    try {
+      const response = await sendBackgroundMessage({ type: "vocabulary:list" });
+      if (!response.ok || !Array.isArray(response.data)) return;
+      const savedWords: Record<string, string> = {};
+      for (const entry of response.data) {
+        if (tokenizeSpanish(entry.spanish).filter(isWordToken).length !== 1) {
+          continue;
+        }
+        const key = normalizeForComparison(entry.spanish);
+        if (!(key in savedWords)) {
+          savedWords[key] = entry.englishExpression ?? "";
+        }
+      }
+      this.savedWords = savedWords;
+    } catch {
+      this.savedWords = {};
+    }
+  }
+
+  private rememberSavedWord(entry: VocabularyEntry): void {
+    if (tokenizeSpanish(entry.spanish).filter(isWordToken).length !== 1) return;
+    const key = normalizeForComparison(entry.spanish);
+    this.savedWords = {
+      ...this.savedWords,
+      [key]: entry.englishExpression ?? "",
+    };
+  }
 
   private ensureMounted(): void {
     if (!getVideoId()) return;
@@ -353,6 +378,9 @@ class PinSpanishContentController {
 
     const host = document.createElement("div");
     host.id = "pinspanish-overlay-host";
+    host.style.left = "50%";
+    host.style.right = "auto";
+    host.style.transform = "translateX(-50%)";
     const shadow = host.attachShadow({ mode: "open" });
     const style = document.createElement("style");
     style.textContent = overlayStyles;
@@ -404,6 +432,7 @@ class PinSpanishContentController {
     this.root?.render(
       <OverlayApp
         settings={this.settings}
+        savedWords={this.savedWords}
         state={this.state}
         subtitle={this.subtitle}
         onActivate={this.activate}
@@ -424,6 +453,8 @@ class PinSpanishContentController {
               response.ok ? "Could not save the phrase." : response.error,
             );
           }
+          this.rememberSavedWord(response.data.entry);
+          this.render();
           return response.data;
         }}
       />,
