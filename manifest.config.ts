@@ -7,7 +7,7 @@ export default defineManifest({
   short_name: "PinSpanish",
   description:
     "Understand Spanish subtitles on YouTube with on-demand English support and save useful words and phrases locally.",
-  version: "0.1.0",
+  version: "1.0.0",
   action: {
     default_popup: "popup.html",
     default_title: "Open PinSpanish",

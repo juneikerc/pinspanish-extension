@@ -6,7 +6,7 @@ PinSpanish extension is part of the **[PinSpanish.org](https://pinspanish.org)**
 
 The learning experience is designed around **Spanish first, English when needed**. PinSpanish keeps the original language prominent instead of automatically covering every subtitle with a translation.
 
-> **Project status:** PinSpanish is an early MVP for desktop Chrome. It currently supports Spanish subtitles with English translation.
+> **Project status:** PinSpanish 1.0 is available for desktop Chrome. It currently supports Spanish subtitles with English translation.
 
 ## Why PinSpanish?
 
@@ -114,12 +114,26 @@ After rebuilding, return to `chrome://extensions`, reload PinSpanish, and reload
 | `npm run check`         | Run formatting checks, ESLint, TypeScript, and the test suite. |
 | `npm run format`        | Format the repository with Prettier.                           |
 | `npm run lint`          | Run ESLint with zero warnings allowed.                         |
+| `npm run package:store` | Build and create a Chrome Web Store ZIP in `artifacts/`.       |
+| `npm run package:zip`   | Package the existing `dist/` directory without rebuilding.     |
 | `npm run typecheck`     | Check TypeScript without emitting files.                       |
 | `npm run test`          | Start Vitest in watch mode.                                    |
 | `npm run test:run`      | Run all tests once.                                            |
 | `npm run test:coverage` | Run tests and generate coverage.                               |
 
 `npm run dev` previews the extension pages but does not reproduce the complete Chrome extension environment or YouTube content-script integration. Use a built unpacked extension for end-to-end checks.
+
+### Create a Chrome Web Store package
+
+Generate a fresh production build and package it with:
+
+```bash
+npm run package:store
+```
+
+The command creates `artifacts/pinspanish-extension-v<version>.zip`, using the version from the built manifest. The files from `dist/` are placed directly at the ZIP root, so `manifest.json` is in the location expected by Chrome Web Store.
+
+To package an existing build without rebuilding it, run `npm run package:zip`.
 
 ## Technology stack
 
